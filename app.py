@@ -28,12 +28,12 @@ st.set_page_config(
 CUSTOM_CSS = """
 <style>
 .stApp {
-    background-color: #15172b;
-    color: #f3f1ff;
+    background-color: #f7f6f2;
+    color: #0b0f18;
 }
 .hero-box {
-    background: #1f2240;
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: #ffffff;
+    border: 1px solid rgba(11, 15, 24, 0.12);
     border-radius: 12px;
     padding: 1.25rem 1.5rem;
     margin-bottom: 1rem;
@@ -51,15 +51,13 @@ CUSTOM_CSS = """
     width: 46px;
     height: 46px;
     border-radius: 10px;
-    background: #15172b;
-    border: 1px solid rgba(255, 122, 89, 0.55);
-    box-shadow: 2px 2px 0px #ff7a59;
+    background: #0b0f18;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.05rem;
     font-weight: 700;
-    color: #F8FAFC;
+    color: #f7f6f2;
     letter-spacing: 0.04em;
     flex-shrink: 0;
 }
@@ -67,28 +65,28 @@ CUSTOM_CSS = """
     margin: 0;
     font-size: 1.55rem;
     font-weight: 600;
-    color: #F8FAFC;
+    color: #0b0f18;
     letter-spacing: -0.02em;
 }
 .hero-box p {
     margin: 0.25rem 0 0 0;
-    color: #94A3B8;
+    color: #525866;
     font-size: 0.9rem;
 }
 .hero-link {
-    background: #1E293B;
-    color: #E2E8F0;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: #f7f6f2;
+    color: #0b0f18;
+    border: 1px solid rgba(11, 15, 24, 0.18);
     border-radius: 8px;
     padding: 0.4rem 0.85rem;
     font-size: 0.8rem;
-    font-weight: 500;
+    font-weight: 600;
     text-decoration: none;
-    transition: border-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 .hero-link:hover {
-    border-color: #ff7a59;
-    color: #ff7a59;
+    background: #0b0f18;
+    color: #f7f6f2;
 }
 .stepper {
     display: flex;
@@ -102,68 +100,68 @@ CUSTOM_CSS = """
     border-radius: 8px;
     font-size: 0.82rem;
     font-weight: 500;
-    background: #1f2240;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    color: #94A3B8;
+    background: #efede7;
+    border: 1px solid rgba(11, 15, 24, 0.08);
+    color: #6b7280;
 }
 .step-active {
-    background: #213056;
-    border: 1px solid rgba(255, 122, 89, 0.55);
-    color: #f3f1ff;
+    background: #ffffff;
+    border: 1px solid #0b0f18;
+    color: #0b0f18;
+    font-weight: 600;
 }
 .verdict-card {
-    background: #1f2240;
+    background: #ffffff;
     border-radius: 10px;
     padding: 1rem 1.25rem;
     margin-bottom: 0.75rem;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-left: 3px solid #10B981;
+    border: 1px solid rgba(11, 15, 24, 0.12);
+    border-left: 4px solid #10b981;
 }
-.verdict-green { border-left-color: #10B981; }
-.verdict-amber { border-left-color: #F59E0B; }
-.verdict-red { border-left-color: #EF4444; }
-.verdict-title { font-size: 1.08rem; font-weight: 600; margin-bottom: 0.2rem; color: #F8FAFC; }
-.verdict-sub { font-size: 0.88rem; color: #94A3B8; }
+.verdict-green { border-left-color: #10b981; }
+.verdict-amber { border-left-color: #d97706; }
+.verdict-red { border-left-color: #dc2626; }
+.verdict-title { font-size: 1.08rem; font-weight: 600; margin-bottom: 0.2rem; color: #0b0f18; }
+.verdict-sub { font-size: 0.88rem; color: #525866; }
 .action-banner {
-    background: #1f2240;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #ffffff;
+    border: 1px solid rgba(11, 15, 24, 0.12);
     border-radius: 10px;
     padding: 0.75rem 1.1rem;
     margin-bottom: 1rem;
     font-size: 0.88rem;
-    color: #CBD5E1;
+    color: #0b0f18;
 }
 .action-tag {
     display: inline-block;
-    background: rgba(16, 185, 129, 0.14);
-    color: #34D399;
-    border: 1px solid rgba(16, 185, 129, 0.35);
+    background: #0b0f18;
+    color: #f7f6f2;
     border-radius: 5px;
-    padding: 0.08rem 0.45rem;
+    padding: 0.1rem 0.5rem;
     font-weight: 600;
     font-size: 0.72rem;
     letter-spacing: 0.04em;
     margin-right: 0.55rem;
 }
 .kpi-card {
-    background: #1f2240;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #ffffff;
+    border: 1px solid rgba(11, 15, 24, 0.12);
     border-radius: 10px;
     padding: 0.85rem 1rem;
 }
-.kpi-lbl { font-size: 0.74rem; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+.kpi-lbl { font-size: 0.74rem; color: #525866; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
 .kpi-val {
     font-size: 1.35rem;
     font-weight: 600;
-    color: #F8FAFC;
+    color: #0b0f18;
     margin-top: 0.25rem;
     font-variant-numeric: tabular-nums;
 }
-.kpi-sub { font-size: 0.76rem; color: #64748B; margin-top: 0.15rem; }
+.kpi-sub { font-size: 0.76rem; color: #6b7280; margin-top: 0.15rem; }
 .mini-card {
-    background: #1f2240;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-left: 3px solid #334155;
+    background: #ffffff;
+    border: 1px solid rgba(11, 15, 24, 0.12);
+    border-left: 3px solid #cbd5e1;
     border-radius: 10px;
     padding: 0.85rem 0.95rem;
     min-height: 112px;
@@ -173,14 +171,14 @@ CUSTOM_CSS = """
     gap: 0.35rem;
     transition: border-color 0.15s ease;
 }
-.mini-card:hover { border-color: rgba(255, 255, 255, 0.22); }
-.mini-neutral { border-left-color: #10B981; }
-.mini-fail { border-left-color: #EF4444; }
-.mini-warn { border-left-color: #F59E0B; }
-.mini-skip { opacity: 0.6; border-left-color: #475569; }
-.mini-card-title { font-size: 0.72rem; font-weight: 600; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.05em; }
-.mini-card-val { font-size: 0.95rem; font-weight: 600; color: #F8FAFC; line-height: 1.25; }
-.mini-card-sub { font-size: 0.78rem; color: #64748B; line-height: 1.3; }
+.mini-card:hover { border-color: rgba(11, 15, 24, 0.35); }
+.mini-neutral { border-left-color: #10b981; }
+.mini-fail { border-left-color: #dc2626; }
+.mini-warn { border-left-color: #d97706; }
+.mini-skip { opacity: 0.65; background: #efede7; border-left-color: #9ca3af; }
+.mini-card-title { font-size: 0.72rem; font-weight: 600; color: #525866; text-transform: uppercase; letter-spacing: 0.05em; }
+.mini-card-val { font-size: 0.95rem; font-weight: 600; color: #0b0f18; line-height: 1.25; }
+.mini-card-sub { font-size: 0.78rem; color: #6b7280; line-height: 1.3; }
 </style>
 """
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
