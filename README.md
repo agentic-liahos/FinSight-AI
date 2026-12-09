@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://ai-finsight.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Demo-ai--finsight.streamlit.app-10B981?style=flat-square&logo=streamlit&logoColor=white" alt="Live Demo"/></a>
   <a href="https://github.com/agentic-liahos/FinSight-AI/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI-pytest%2023%2F23%20passing-10B981?style=flat-square&logo=githubactions&logoColor=white" alt="CI Status"/></a>
   <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"/>
   <img src="https://img.shields.io/badge/LLM-Gemini%20Tool--Calling-4285F4?style=flat-square&logo=google&logoColor=white" alt="Gemini Tool Calling"/>
