@@ -1,0 +1,56 @@
+[
+  {
+    "vendor_id": "V001",
+    "vendor_name": "Apex Office Supplies",
+    "status": "approved",
+    "approved_by_role": "Procurement Manager",
+    "approval_reference": "VAR-2025-001",
+    "payment_terms": "Net 30",
+    "notes": "Office consumables and supplies."
+  },
+  {
+    "vendor_id": "V002",
+    "vendor_name": "BrightTech Solutions",
+    "status": "approved",
+    "approved_by_role": "Procurement Manager",
+    "approval_reference": "VAR-2025-002",
+    "payment_terms": "Net 30",
+    "notes": "IT hardware and managed network services."
+  },
+  {
+    "vendor_id": "V003",
+    "vendor_name": "Metro Furniture",
+    "status": "not_approved",
+    "approved_by_role": null,
+    "approval_reference": null,
+    "payment_terms": null,
+    "notes": "No approval evidence on file. A purchase order (PO-103) exists but does not make this vendor approved."
+  },
+  {
+    "vendor_id": "V004",
+    "vendor_name": "Summit Logistics Partners",
+    "status": "approved",
+    "approved_by_role": "Procurement Manager",
+    "approval_reference": "VAR-2025-004",
+    "payment_terms": "Net 45",
+    "notes": "Freight and delivery services."
+  },
+  {
+    "vendor_id": "V005",
+    "vendor_name": "Harbor IT Services",
+    "status": "inactive",
+    "approved_by_role": "Procurement Manager",
+    "approval_reference": "VAR-2024-011",
+    "payment_terms": "Net 30",
+    "notes": "Previously approved; marked inactive. Reactivation requires Procurement Manager confirmation."
+  },
+  {
+    "vendor_id": "V006",
+    "vendor_name": "Cedar Print & Design",
+    "status": "approved",
+    "approved_by_role": "Procurement Manager",
+    "approval_reference": "VAR-2025-006",
+    "payment_terms": "Net 30",
+    "notes": "Printing and marketing material."
+  }
+]

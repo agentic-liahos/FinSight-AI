@@ -1,0 +1,101 @@
+[
+  {
+    "department_id": "DEP-AP",
+    "department_name": "Accounts Payable",
+    "role": "Accounts Payable Intern",
+    "contact_name": "Jordan Rivera (fictional)",
+    "email": "ap.intern@example.com",
+    "responsibilities": [
+      "Run FinSight AI verification",
+      "Record findings",
+      "Draft emails for supervisor-reviewed escalation"
+    ],
+    "authorization_scope": "Verify and report only. Cannot approve invoices, authorize payment, change vendor records, amend POs, or waive any exception."
+  },
+  {
+    "department_id": "DEP-AP",
+    "department_name": "Accounts Payable",
+    "role": "Accounts Payable Supervisor",
+    "contact_name": "Maria Santos (fictional)",
+    "email": "ap.supervisor@example.com",
+    "responsibilities": [
+      "Review verification reports",
+      "Decide on duplicate, missing-field and extraction exceptions",
+      "Record human review decisions",
+      "Forward cleared invoices for authorization"
+    ],
+    "authorization_scope": "May decide AP-level exceptions (duplicates, corrections, extraction). Cannot authorize payment, change vendor status, or amend POs."
+  },
+  {
+    "department_id": "DEP-PROC",
+    "department_name": "Procurement",
+    "role": "Procurement Manager",
+    "contact_name": "David Okafor (fictional)",
+    "email": "procurement.manager@example.com",
+    "responsibilities": [
+      "Confirm or change vendor approval status",
+      "Authorize PO amendments",
+      "Clarify PO and quotation questions"
+    ],
+    "authorization_scope": "Authorized to confirm vendor approval and authorize PO amendments. Cannot authorize payment."
+  },
+  {
+    "department_id": "DEP-PROC",
+    "department_name": "Procurement",
+    "role": "Procurement Officer",
+    "contact_name": "Elena Petrov (fictional)",
+    "email": "procurement.officer@example.com",
+    "responsibilities": [
+      "Look up POs and quotations",
+      "Answer factual PO questions"
+    ],
+    "authorization_scope": "May provide PO information. Cannot approve vendors or amendments."
+  },
+  {
+    "department_id": "DEP-REC",
+    "department_name": "Receiving and Operations",
+    "role": "Receiving and Operations Supervisor",
+    "contact_name": "Tomas Rivera (fictional)",
+    "email": "receiving.supervisor@example.com",
+    "responsibilities": [
+      "Confirm goods receipts",
+      "Confirm service completion where Operations is the owner"
+    ],
+    "authorization_scope": "Authorized to confirm or correct receipt records for goods. Cannot approve invoices."
+  },
+  {
+    "department_id": "DEP-MGR",
+    "department_name": "Department Managers",
+    "role": "Department Manager",
+    "contact_name": "Priya Nair (fictional)",
+    "email": "dept.manager@example.com",
+    "responsibilities": [
+      "Confirm business need and service completion for their department"
+    ],
+    "authorization_scope": "May confirm service completion for own department. Cannot approve vendors or payment."
+  },
+  {
+    "department_id": "DEP-FIN",
+    "department_name": "Finance Management",
+    "role": "Finance Manager",
+    "contact_name": "Helen Brooks (fictional)",
+    "email": "finance.manager@example.com",
+    "responsibilities": [
+      "Resolve undefined-policy questions",
+      "Provide final payment authorization",
+      "Review multi-exception cases"
+    ],
+    "authorization_scope": "Final payment authorization. Only a recorded Finance Manager decision counts as payment authorization."
+  },
+  {
+    "department_id": "DEP-IT",
+    "department_name": "Information Technology (IT)",
+    "role": "IT Support Lead",
+    "contact_name": "Kenji Watanabe (fictional)",
+    "email": "it.support@example.com",
+    "responsibilities": [
+      "Support FinSight AI tool and extraction issues"
+    ],
+    "authorization_scope": "Technical support only. No finance approval authority."
+  }
+]

@@ -1,0 +1,13 @@
+[project]
+name = "finsight-ai"
+version = "1.0.0"
+description = "Policy-gated agentic AI system for Accounts Payable invoice verification, exception routing, and tool-grounded copilot assistance."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sohail Sarwar", email = "agentic-liahos@users.noreply.github.com" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra -q"

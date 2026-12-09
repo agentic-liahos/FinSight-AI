@@ -1,0 +1,482 @@
+[
+  {
+    "template_id": "TPL-01",
+    "problem_type": "passed_checks_forward",
+    "subject": "Invoice [Invoice Number] ([Vendor Name]) - verification complete, ready for your review",
+    "recipient_role": "Accounts Payable Supervisor",
+    "cc_role": null,
+    "purpose": "Forward an invoice that matched all available records for the next authorized review step.",
+    "required_evidence": [
+      "Verification report",
+      "Invoice document",
+      "Vendor, PO and receipt record references"
+    ],
+    "placeholders": [
+      "[Difference]",
+      "[Intern Name]",
+      "[Invoice Number]",
+      "[Invoice Total]",
+      "[Manager Name]",
+      "[PO Number]",
+      "[PO Total]",
+      "[Receipt Reference]",
+      "[Supporting Evidence]",
+      "[Vendor Name]"
+    ],
+    "email_body": "Hello [Manager Name],\n\nFinSight AI verification is complete for invoice [Invoice Number] from [Vendor Name] against PO [PO Number].\n\nObserved facts:\n- Invoice total: [Invoice Total]; PO total: [PO Total]; difference: [Difference].\n- Vendor status in records: approved. Receipt reference: [Receipt Reference].\n- No possible duplicate found in the recorded invoice history.\n\nSupporting evidence: [Supporting Evidence]\n\nThis is the result of automated checks only. It is not an approval, and payment has not been authorized. Please advise on the next authorized review step.\n\nThank you,\n[Intern Name]\nAccounts Payable Intern",
+    "tone": "Professional, factual, neutral",
+    "policy_reference": [
+      "IPP-07",
+      "IMP-02",
+      "IMP-08"
+    ],
+    "intern_guidance": "Use only when the report shows zero exceptions. Never write 'approved' or 'ready to pay'. The recipient decides what happens next."
+  },
+  {
+    "template_id": "TPL-02",
+    "problem_type": "amount_differs_from_po",
+    "subject": "Invoice [Invoice Number] ([Vendor Name]) - total differs from PO [PO Number]",
+    "recipient_role": "Procurement Manager",
+    "cc_role": "Accounts Payable Supervisor",
+    "purpose": "Ask Procurement whether a recorded authorization explains an invoice total that differs from the PO.",
+    "required_evidence": [
+      "Invoice total",
+      "PO total",
+      "Difference",
+      "Any amendment or quotation reference"
+    ],
+    "placeholders": [
+      "[Difference]",
+      "[Intern Name]",
+      "[Invoice Number]",
+      "[Invoice Total]",
+      "[Manager Name]",
+      "[PO Number]",
+      "[PO Total]",
+      "[Supporting Evidence]",
+      "[Vendor Name]"
+    ],
+    "email_body": "Hello [Manager Name],\n\nWhile verifying invoice [Invoice Number] from [Vendor Name] against PO [PO Number], I found a difference in totals.\n\nObserved facts:\n- Invoice total: [Invoice Total]\n- PO total in our records: [PO Total]\n- Difference: [Difference]\n- No amendment is recorded on the PO for this difference.\n\nSupporting evidence: [Supporting Evidence]\n\nI do not know the reason for the difference. Could you please confirm whether an authorized amendment or other record supports the invoice amount? I have placed the invoice on hold for review in the meantime.\n\nThank you,\n[Intern Name]\nAccounts Payable Intern",
+    "tone": "Professional, factual, neutral",
+    "policy_reference": [
+      "EEP-06",
+      "IMP-03",
+      "IMP-04"
+    ],
+    "intern_guidance": "Do not guess that tax, shipping or rounding explains the gap. Any difference is reported. Explain to yourself: 'exact matching' means even one cent triggers review."
+  },
+  {
+    "template_id": "TPL-03",
+    "problem_type": "vendor_not_approved_or_inactive",
+    "subject": "Invoice [Invoice Number] - vendor [Vendor Name] is not an approved active vendor",
+    "recipient_role": "Procurement Manager",
+    "cc_role": "Accounts Payable Supervisor",
+    "purpose": "Report that the vendor's status in records is not approved or is inactive and ask Procurement for guidance.",
+    "required_evidence": [
+      "Vendor record and status",
+      "Invoice",
+      "PO reference, if any"
+    ],
+    "placeholders": [
+      "[Intern Name]",
+      "[Invoice Number]",
+      "[Invoice Total]",
+      "[Manager Name]",
+      "[PO Number]",
+      "[Supporting Evidence]",
+      "[Vendor Name]",
+      "[Vendor Status]"
+    ],
+    "email_body": "Hello [Manager Name],\n\nInvoice [Invoice Number] from [Vendor Name] (PO [PO Number], total [Invoice Total]) cannot proceed through verification.\n\nObserved facts:\n- Vendor status in our records: [Vendor Status].\n- A PO may exist, but a PO does not change vendor status.\n\nSupporting evidence: [Supporting Evidence]\n\nCould you please confirm whether the vendor's approval is in progress or whether the status in our records is out of date? I have not taken any action on the vendor record and the invoice is on hold.\n\nThank you,\n[Intern Name]\nAccounts Payable Intern",
+    "tone": "Professional, factual, neutral",
+    "policy_reference": [
+      "EEP-02",
+      "EEP-14",
+      "VAP-03"
+    ],
+    "intern_guidance": "Use for both 'not_approved' and 'inactive'. Replace [Vendor Status] with the exact value from vendors.json. Never imply the vendor did something wrong."
+  },
+  {
+    "template_id": "TPL-04",
+    "problem_type": "vendor_unknown",
+    "subject": "Invoice [Invoice Number] - vendor [Vendor Name] not found in vendor records",
+    "recipient_role": "Procurement Manager",
+    "cc_role": "Accounts Payable Supervisor",
+    "purpose": "Ask Procurement whether an unmatched vendor exists under another name or needs onboarding.",
+    "required_evidence": [
+      "Vendor name and address on invoice",
+      "Confirmation of the records searched"
+    ],
+    "placeholders": [
+      "[Intern Name]",
+      "[Invoice Number]",
+      "[Invoice Total]",
+      "[Manager Name]",
+      "[PO Number]",
+      "[Supporting Evidence]",
+      "[Vendor Name]"
+    ],
+    "email_body": "Hello [Manager Name],\n\nInvoice [Invoice Number] shows the vendor name '[Vendor Name]', which I could not find in the vendor records (exact name comparison only).\n\nObserved facts:\n- Invoice total: [Invoice Total]; PO reference on invoice: [PO Number].\n- No vendor record matches the name.\n\nSupporting evidence: [Supporting Evidence]\n\nCould you please let me know whether this vendor is known under a different name, or whether it has not been onboarded? I have not assumed any match and the invoice is on hold.\n\nThank you,\n[Intern Name]\nAccounts Payable Intern",
+    "tone": "Professional, factual, neutral",
+    "policy_reference": [
+      "EEP-03",
+      "VAP-03"
+    ],
+    "intern_guidance": "'Unknown' means no record found. It does not mean the vendor is illegitimate."
+  },
+  {
+    "template_id": "TPL-05",
+    "problem_type": "po_missing",
+    "subject": "Invoice [Invoice Number] ([Vendor Name]) - no matching purchase order found",
+    "recipient_role": "Procurement Manager",
+    "cc_role": "Accounts Payable Supervisor",
+    "purpose": "Ask Procurement whether a purchase order exists for the invoice.",
+    "required_evidence": [
+      "Invoice showing blank or unmatched PO reference",
+      "PO lookup result"
+    ],
+    "placeholders": [
+      "[Intern Name]",
+      "[Invoice Number]",
+      "[Invoice Total]",
+      "[Manager Name]",
+      "[PO Number]",
+      "[Supporting Evidence]",
+      "[Vendor Name]"
+    ],
+    "email_body": "Hello [Manager Name],\n\nI could not match invoice [Invoice Number] from [Vendor Name] to a purchase order.\n\nObserved facts:\n- PO reference on the invoice: [PO Number] (blank or not in our PO records).\n- Invoice total: [Invoice Total].\n\nSupporting evidence: [Supporting Evidence]\n\nCould you please tell me whether a PO exists for this purchase and, if so, its number? I have not selected a PO myself and the invoice is on hold.\n\nThank you,\n[Intern Name]\nAccounts Payable Intern",
+    "tone": "Professional, factual, neutral",
+    "policy_reference": [
+      "EEP-04",
+      "POP-04"
+    ],
+    "intern_guidance": "Do not choose a 'close' PO. If the invoice also has other exceptions, mention them in [Supporting Evidence]."
+  },
+  {
+    "template_id": "TPL-06",
+    "problem_type": "po_vendor_mismatch",
+    "subject": "Invoice [Invoice Number] - PO [PO Number] belongs to a different vendor",
+    "recipient_role": "Procurement Manager",
+    "cc_role": "Accounts Payable Supervisor",
+    "purpose": "Ask Procurement to clarify a PO that is recorded under a different vendor than the invoice.",
+    "required_evidence": [
+      "Invoice vendor",
+      "PO vendor",
+      "PO number on invoice"
+    ],
+    "placeholders": [
+      "[Intern Name]",
+      "[Invoice Number]",
+      "[Manager Name]",
+      "[PO Number]",
+      "[PO Vendor Name]",
+      "[Supporting Evidence]",
+      "[Vendor Name]"
+    ],
+    "email_body": "Hello [Manager Name],\n\nInvoice [Invoice Number] is from [Vendor Name] and cites PO [PO Number], but our PO records list a different vendor for that PO.\n\nObserved facts:\n- Invoice vendor: [Vendor Name].\n- Vendor recorded on the PO: [PO Vendor Name].\n\nSupporting evidence: [Supporting Evidence]\n\nCould you please confirm the correct PO for this invoice, or whether the PO number was cited in error? Amount and receipt checks were not run because this PO may not apply. The invoice is on hold.\n\nThank you,\n[Intern Name]\nAccounts Payable Intern",
+    "tone": "Professional, factual, neutral",
+    "policy_reference": [
+      "EEP-05",
+      "POP-06"
+    ],
+    "intern_guidance": "A wrong PO number is often a simple typing error. Report facts only."
+  },
+  {
+    "template_id": "TPL-07",
+    "problem_type": "receipt_missing",
+    "subject": "Invoice [Invoice Number] ([Vendor Name]) - receipt or service confirmation needed for PO [PO Number]",
+    "recipient_role": "Receiving and Operations Supervisor",
+    "cc_role": "Accounts Payable Supervisor",
+    "purpose": "Ask Receiving and Operations whether delivery or service completion has been confirmed.",
+    "required_evidence": [
+      "Receipt lookup result",
+      "PO number and description"
+    ],
+    "placeholders": [
+      "[Intern Name]",
+      "[Invoice Number]",
+      "[Invoice Total]",
+      "[Manager Name]",
+      "[PO Number]",
+      "[Receipt Status]",
+      "[Supporting Evidence]",
+      "[Vendor Name]"
+    ],
+    "email_body": "Hello [Manager Name],\n\nI am verifying invoice [Invoice Number] from [Vendor Name] against PO [PO Number] (invoice total [Invoice Total]) and could not find a confirmed goods receipt or service confirmation.\n\nObserved facts:\n- Receipt record status: [Receipt Status].\n- This means evidence is missing; it does not mean the goods or services were not provided.\n\nSupporting evidence: [Supporting Evidence]\n\nCould you please confirm whether the goods or service for PO [PO Number] were received, and share the receipt reference if so? The invoice is on hold pending this confirmation.\n\nThank you,\n[Intern Name]\nAccounts Payable Intern",
+    "tone": "Professional, factual, neutral",
+    "policy_reference": [
+      "EEP-07",
+      "IMP-05"
+    ],
+    "intern_guidance": "Use TPL-13 instead if a partial receipt record exists. Never write that goods were 'not delivered'."
+  },
+  {
+    "template_id": "TPL-08",
+    "problem_type": "possible_or_confirmed_duplicate",
+    "subject": "Invoice [Invoice Number] ([Vendor Name]) - similar to an existing invoice record",
+    "recipient_role": "Accounts Payable Supervisor",
+    "cc_role": null,
+    "purpose": "Show the AP Supervisor an invoice that matches or resembles an earlier-recorded invoice.",
+    "required_evidence": [
+      "Both invoice records",
+      "Matching and differing attributes"
+    ],
+    "placeholders": [
+      "[Differing Attributes]",
+      "[Intern Name]",
+      "[Invoice Number]",
+      "[Invoice Total]",
+      "[Manager Name]",
+      "[Matching Attributes]",
+      "[Matching Invoice Number]",
+      "[PO Number]",
+      "[Supporting Evidence]",
+      "[Vendor Name]"
+    ],
+    "email_body": "Hello [Manager Name],\n\nInvoice [Invoice Number] from [Vendor Name] (PO [PO Number], total [Invoice Total]) resembles an earlier record, [Matching Invoice Number].\n\nObserved facts:\n- Attributes that match: [Matching Attributes].\n- Attributes that differ: [Differing Attributes].\n\nSupporting evidence: [Supporting Evidence]\n\nI cannot tell from the records alone whether this is the same invoice submitted twice or a separate invoice. Could you please review and advise? The new invoice is on hold and I have not changed either record.\n\nThank you,\n[Intern Name]\nAccounts Payable Intern",
+    "tone": "Professional, factual, neutral",
+    "policy_reference": [
+      "EEP-08",
+      "IMP-06"
+    ],
+    "intern_guidance": "Say 'resembles' unless the system status is DUPLICATE_CONFIRMED, and even then do not accuse the vendor. Record both invoice IDs."
+  },
+  {
+    "template_id": "TPL-09",
+    "problem_type": "required_fields_missing",
+    "subject": "Invoice from [Vendor Name] - required information missing or unreadable",
+    "recipient_role": "Accounts Payable Supervisor",
+    "cc_role": null,
+    "purpose": "Tell the AP Supervisor which required fields are missing so a corrected invoice can be requested if appropriate.",
+    "required_evidence": [
+      "Invoice document",
+      "List of missing fields"
+    ],
+    "placeholders": [
+      "[Intern Name]",
+      "[Invoice Number]",
+      "[Manager Name]",
+      "[Missing Fields]",
+      "[PO Number]",
+      "[Supporting Evidence]",
+      "[Vendor Name]"
+    ],
+    "email_body": "Hello [Manager Name],\n\nI could not complete verification of the invoice from [Vendor Name] (PO [PO Number]) because required information is missing or unreadable.\n\nObserved facts:\n- Missing or unreadable fields: [Missing Fields].\n- Invoice number (if known): [Invoice Number].\n\nSupporting evidence: [Supporting Evidence]\n\nShould we ask the vendor for a corrected invoice? I have not contacted the vendor and have not estimated any missing value. The invoice is on hold.\n\nThank you,\n[Intern Name]\nAccounts Payable Intern",
+    "tone": "Professional, factual, neutral",
+    "policy_reference": [
+      "EEP-09",
+      "IMP-07"
+    ],
+    "intern_guidance": "Required fields: invoice number, vendor name, invoice date, currency, total. Do not email the vendor yourself."
+  },
+  {
+    "template_id": "TPL-10",
+    "problem_type": "llm_extraction_needs_verification",
+    "subject": "Invoice [Invoice Number] - extracted data needs human verification",
+    "recipient_role": "Accounts Payable Supervisor",
+    "cc_role": "IT Support Lead",
+    "purpose": "Ask for human confirmation of invoice values the extraction step could not produce reliably.",
+    "required_evidence": [
+      "Raw extraction output",
+      "Source invoice",
+      "Failing field"
+    ],
+    "placeholders": [
+      "[Extraction Problem]",
+      "[Intern Name]",
+      "[Invoice Number]",
+      "[Manager Name]",
+      "[PO Number]",
+      "[Supporting Evidence]",
+      "[Vendor Name]"
+    ],
+    "email_body": "Hello [Manager Name],\n\nThe automated extraction for the invoice from [Vendor Name] (PO [PO Number]) produced a result I cannot rely on.\n\nObserved facts:\n- Problem: [Extraction Problem].\n- Values I could read with confidence: invoice number [Invoice Number].\n\nSupporting evidence: [Supporting Evidence]\n\nCould you please confirm the correct values from the source invoice? Amount comparison has not been run on the affected field. IT is copied in case the extraction tool needs a check.\n\nThank you,\n[Intern Name]\nAccounts Payable Intern",
+    "tone": "Professional, factual, neutral",
+    "policy_reference": [
+      "EEP-10",
+      "IMP-07"
+    ],
+    "intern_guidance": "An LLM's confident-sounding output is not evidence. When in doubt, check the source document."
+  },
+  {
+    "template_id": "TPL-11",
+    "problem_type": "amendment_not_found",
+    "subject": "Invoice [Invoice Number] ([Vendor Name]) - PO amendment [Amendment Reference] not found",
+    "recipient_role": "Procurement Manager",
+    "cc_role": "Accounts Payable Supervisor",
+    "purpose": "Ask Procurement to locate an amendment the invoice relies on.",
+    "required_evidence": [
+      "Amendment reference claimed",
+      "PO record amendment fields"
+    ],
+    "placeholders": [
+      "[Amendment Reference]",
+      "[Difference]",
+      "[Intern Name]",
+      "[Invoice Number]",
+      "[Invoice Total]",
+      "[Manager Name]",
+      "[PO Number]",
+      "[PO Total]",
+      "[Supporting Evidence]",
+      "[Vendor Name]"
+    ],
+    "email_body": "Hello [Manager Name],\n\nInvoice [Invoice Number] from [Vendor Name] relates to PO [PO Number] and refers to amendment [Amendment Reference], but I cannot find an authorized amendment with that reference on the PO.\n\nObserved facts:\n- Invoice total: [Invoice Total]; PO total in records: [PO Total]; difference: [Difference].\n\nSupporting evidence: [Supporting Evidence]\n\nCould you please confirm whether this amendment exists and was authorized, and send me its reference? Until then I am using the recorded PO total only. The invoice is on hold.\n\nThank you,\n[Intern Name]\nAccounts Payable Intern",
+    "tone": "Professional, factual, neutral",
+    "policy_reference": [
+      "EEP-11",
+      "POP-07"
+    ],
+    "intern_guidance": "A vendor's statement that an amendment exists is not authorization."
+  },
+  {
+    "template_id": "TPL-12",
+    "problem_type": "procurement_clarification",
+    "subject": "Clarification needed on PO [PO Number] for invoice [Invoice Number]",
+    "recipient_role": "Procurement Officer",
+    "cc_role": "Accounts Payable Supervisor",
+    "purpose": "General request for Procurement to clarify a PO question (for example a closed PO).",
+    "required_evidence": [
+      "PO record",
+      "Specific question"
+    ],
+    "placeholders": [
+      "[Intern Name]",
+      "[Invoice Number]",
+      "[Invoice Total]",
+      "[Manager Name]",
+      "[PO Number]",
+      "[Specific Question]",
+      "[Supporting Evidence]",
+      "[Vendor Name]"
+    ],
+    "email_body": "Hello [Manager Name],\n\nI have a question about PO [PO Number] relating to invoice [Invoice Number] from [Vendor Name] (total [Invoice Total]).\n\nObserved facts:\n- [Supporting Evidence]\n\nMy question: [Specific Question]\n\nI have not changed any PO or invoice record while waiting for your answer.\n\nThank you,\n[Intern Name]\nAccounts Payable Intern",
+    "tone": "Professional, factual, neutral",
+    "policy_reference": [
+      "EEP-15",
+      "POP-05"
+    ],
+    "intern_guidance": "Fill in [Specific Question] with one clear question. Used for closed POs and other PO questions without a dedicated template."
+  },
+  {
+    "template_id": "TPL-13",
+    "problem_type": "receiving_clarification",
+    "subject": "Invoice [Invoice Number] - clarification needed on receipt for PO [PO Number]",
+    "recipient_role": "Receiving and Operations Supervisor",
+    "cc_role": "Accounts Payable Supervisor",
+    "purpose": "Ask Receiving and Operations to clarify a partial or unclear receipt record.",
+    "required_evidence": [
+      "Receipt record",
+      "Invoice total",
+      "Confirmed amount"
+    ],
+    "placeholders": [
+      "[Confirmed Amount]",
+      "[Intern Name]",
+      "[Invoice Number]",
+      "[Invoice Total]",
+      "[Manager Name]",
+      "[PO Number]",
+      "[Receipt Reference]",
+      "[Supporting Evidence]",
+      "[Vendor Name]"
+    ],
+    "email_body": "Hello [Manager Name],\n\nFor invoice [Invoice Number] from [Vendor Name] (PO [PO Number]), the receipt record [Receipt Reference] shows a partial confirmation.\n\nObserved facts:\n- Invoice total: [Invoice Total]; confirmed received amount: [Confirmed Amount].\n\nSupporting evidence: [Supporting Evidence]\n\nCould you please tell me whether the remaining items or services are expected, and whether a further receipt will be recorded? The invoice is on hold meanwhile.\n\nThank you,\n[Intern Name]\nAccounts Payable Intern",
+    "tone": "Professional, factual, neutral",
+    "policy_reference": [
+      "EEP-16",
+      "IMP-05"
+    ],
+    "intern_guidance": "Partial means some evidence exists. Do not treat it as full receipt or as no receipt."
+  },
+  {
+    "template_id": "TPL-14",
+    "problem_type": "finance_management_review",
+    "subject": "Finance Management review requested - invoice [Invoice Number] ([Vendor Name])",
+    "recipient_role": "Finance Manager",
+    "cc_role": "Accounts Payable Supervisor",
+    "purpose": "Escalate a situation the policies do not define, or a multi-exception case.",
+    "required_evidence": [
+      "Verification report",
+      "Description of undefined situation",
+      "Policies checked"
+    ],
+    "placeholders": [
+      "[Intern Name]",
+      "[Invoice Number]",
+      "[Invoice Total]",
+      "[Manager Name]",
+      "[PO Number]",
+      "[Supporting Evidence]",
+      "[Undefined Situation]",
+      "[Vendor Name]"
+    ],
+    "email_body": "Hello [Manager Name],\n\nI am requesting your review of invoice [Invoice Number] from [Vendor Name] (PO [PO Number], total [Invoice Total]).\n\nObserved facts:\n- [Supporting Evidence]\n\nPolicy status: Policy not defined for this situation: [Undefined Situation].\n\nCould you please advise how this should be handled? I have not applied any assumption and the invoice is on hold.\n\nThank you,\n[Intern Name]\nAccounts Payable Intern",
+    "tone": "Professional, factual, neutral",
+    "policy_reference": [
+      "EEP-12",
+      "EEP-13"
+    ],
+    "intern_guidance": "Copy your AP Supervisor. Escalate only after checking the policies, and say which you checked."
+  },
+  {
+    "template_id": "TPL-15",
+    "problem_type": "follow_up",
+    "subject": "Follow-up: invoice [Invoice Number] - [Original Subject]",
+    "recipient_role": "As original email",
+    "cc_role": "Accounts Payable Supervisor",
+    "purpose": "Follow up on an exception that has not been answered.",
+    "required_evidence": [
+      "Date and subject of original email"
+    ],
+    "placeholders": [
+      "[Intern Name]",
+      "[Invoice Number]",
+      "[Manager Name]",
+      "[Open Question]",
+      "[Original Email Date]",
+      "[Original Subject]",
+      "[PO Number]",
+      "[Vendor Name]"
+    ],
+    "email_body": "Hello [Manager Name],\n\nI am following up on my email of [Original Email Date] regarding invoice [Invoice Number] from [Vendor Name] (PO [PO Number]).\n\nThe open question was: [Open Question]\n\nThe invoice remains on hold. Could you please let me know if you need any further information from me?\n\nThank you,\n[Intern Name]\nAccounts Payable Intern",
+    "tone": "Professional, factual, neutral",
+    "policy_reference": [
+      "EEP-01"
+    ],
+    "intern_guidance": "Do not invent deadlines or urgency. Reuse the original recipient. Copy your supervisor."
+  },
+  {
+    "template_id": "TPL-16",
+    "problem_type": "resolved_may_proceed",
+    "subject": "Invoice [Invoice Number] ([Vendor Name]) - exception resolved, returned for next review step",
+    "recipient_role": "Accounts Payable Supervisor",
+    "cc_role": null,
+    "purpose": "Record that an authorized person resolved an exception and return the invoice for the next authorized step.",
+    "required_evidence": [
+      "Written resolution from the authorized role",
+      "Resolution reference"
+    ],
+    "placeholders": [
+      "[Intern Name]",
+      "[Invoice Number]",
+      "[Manager Name]",
+      "[PO Number]",
+      "[Resolution Date]",
+      "[Resolution Reference]",
+      "[Resolution Summary]",
+      "[Resolver Name]",
+      "[Resolver Role]",
+      "[Supporting Evidence]",
+      "[Vendor Name]"
+    ],
+    "email_body": "Hello [Manager Name],\n\nThe exception on invoice [Invoice Number] from [Vendor Name] (PO [PO Number]) has been resolved.\n\nObserved facts:\n- Resolved by: [Resolver Name], [Resolver Role], on [Resolution Date].\n- Resolution reference: [Resolution Reference].\n- Resolution summary: [Resolution Summary].\n\nSupporting evidence: [Supporting Evidence]\n\nPlease advise on the next authorized review step. This message is not a payment approval.\n\nThank you,\n[Intern Name]\nAccounts Payable Intern",
+    "tone": "Professional, factual, neutral",
+    "policy_reference": [
+      "EEP-01",
+      "IPP-06",
+      "IPP-07"
+    ],
+    "intern_guidance": "Use only when you hold a written resolution from the authorized role. If you do not, do not use this template."
+  }
+]

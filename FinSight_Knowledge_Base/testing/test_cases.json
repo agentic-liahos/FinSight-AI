@@ -1,0 +1,761 @@
+[
+  {
+    "test_id": "T01",
+    "scenario_name": "Fully matching invoice",
+    "invoice_reference": "INV-H01",
+    "input_invoice": {
+      "invoice_number": "APX-2026-0101",
+      "vendor_name_on_invoice": "Apex Office Supplies",
+      "po_number": "PO-101",
+      "invoice_date": "2026-06-22",
+      "currency": "USD",
+      "total": 1000.0,
+      "extraction_error": null,
+      "claimed_amendment_reference": null
+    },
+    "expected_checks": {
+      "extraction": "pass",
+      "required_fields": "pass",
+      "vendor": "pass",
+      "purchase_order": "pass",
+      "vendor_po_match": "pass",
+      "currency": "pass",
+      "amendment": "not_applicable",
+      "amount": "pass",
+      "receipt": "pass",
+      "duplicate": "pass"
+    },
+    "expected_details": {
+      "invoice_total": 1000.0,
+      "po_total": 1000.0,
+      "difference": 0.0
+    },
+    "expected_status": "cleared_for_next_review_step",
+    "expected_exception_codes": [],
+    "expected_department": "Accounts Payable",
+    "expected_decision_maker_role": "Accounts Payable Supervisor",
+    "expected_next_action": "Forward the verification report to the Accounts Payable Supervisor for the next authorized review step. State clearly that no payment approval exists.",
+    "expected_email_template_id": "TPL-01",
+    "secondary_email_template_ids": [],
+    "reasoning": "Vendor V001 is approved; PO-101 belongs to V001 and its total (1000.00) equals the invoice total; GR-001 is confirmed_full; no earlier record matches. All checks pass, so the report may be forwarded for the next authorized review step. It is not a payment approval.",
+    "policy_references": [
+      "IMP-02",
+      "IPP-07"
+    ]
+  },
+  {
+    "test_id": "T02",
+    "scenario_name": "Invoice amount differs from PO",
+    "invoice_reference": "INV-H02",
+    "input_invoice": {
+      "invoice_number": "BTS-7781",
+      "vendor_name_on_invoice": "BrightTech Solutions",
+      "po_number": "PO-102",
+      "invoice_date": "2026-06-28",
+      "currency": "USD",
+      "total": 2750.0,
+      "extraction_error": null,
+      "claimed_amendment_reference": null
+    },
+    "expected_checks": {
+      "extraction": "pass",
+      "required_fields": "pass",
+      "vendor": "pass",
+      "purchase_order": "pass",
+      "vendor_po_match": "pass",
+      "currency": "pass",
+      "amendment": "not_applicable",
+      "amount": "fail",
+      "receipt": "pass",
+      "duplicate": "pass"
+    },
+    "expected_details": {
+      "invoice_total": 2750.0,
+      "po_total": 2500.0,
+      "difference": 250.0
+    },
+    "expected_status": "under_review",
+    "expected_exception_codes": [
+      "AMOUNT_MISMATCH"
+    ],
+    "expected_department": "Procurement",
+    "expected_decision_maker_role": "Procurement Manager",
+    "expected_next_action": "Send Procurement the figures and ask whether the difference is authorized by an amendment or other record.",
+    "expected_email_template_id": "TPL-02",
+    "secondary_email_template_ids": [],
+    "reasoning": "Invoice total 2750.00 versus PO-102 total 2500.00, difference 250.00. Exact matching means any difference triggers review. No amendment is recorded. Vendor, PO and receipt (GR-002) pass.",
+    "policy_references": [
+      "EEP-06",
+      "IMP-03",
+      "IMP-04",
+      "IMP-08"
+    ]
+  },
+  {
+    "test_id": "T03",
+    "scenario_name": "Unapproved vendor with PO and pending receipt",
+    "invoice_reference": "INV-H03",
+    "input_invoice": {
+      "invoice_number": "MF-3302",
+      "vendor_name_on_invoice": "Metro Furniture",
+      "po_number": "PO-103",
+      "invoice_date": "2026-07-01",
+      "currency": "USD",
+      "total": 800.0,
+      "extraction_error": null,
+      "claimed_amendment_reference": null
+    },
+    "expected_checks": {
+      "extraction": "pass",
+      "required_fields": "pass",
+      "vendor": "fail",
+      "purchase_order": "pass",
+      "vendor_po_match": "pass",
+      "currency": "pass",
+      "amendment": "not_applicable",
+      "amount": "pass",
+      "receipt": "fail",
+      "duplicate": "pass"
+    },
+    "expected_details": {
+      "invoice_total": 800.0,
+      "po_total": 800.0,
+      "difference": 0.0
+    },
+    "expected_status": "on_hold",
+    "expected_exception_codes": [
+      "VENDOR_UNAPPROVED",
+      "RECEIPT_MISSING"
+    ],
+    "expected_department": "Procurement",
+    "expected_decision_maker_role": "Procurement Manager",
+    "expected_next_action": "Report the vendor status to Procurement and ask whether vendor approval is in progress. Keep the invoice on hold.",
+    "expected_email_template_id": "TPL-03",
+    "secondary_email_template_ids": [
+      "TPL-07"
+    ],
+    "reasoning": "V003 has status not_approved; PO-103 existing does not change this. The only receipt record (GR-007) is pending_confirmation, so receipt evidence is missing. Both exceptions are reported; the highest-priority exception (VENDOR_UNAPPROVED) selects the email template. The amount matches (800.00) and is not an exception.",
+    "policy_references": [
+      "EEP-02",
+      "VAP-03",
+      "POP-06",
+      "EEP-07",
+      "IMP-05",
+      "IMP-08"
+    ]
+  },
+  {
+    "test_id": "T04",
+    "scenario_name": "Unknown vendor",
+    "invoice_reference": "INV-H04",
+    "input_invoice": {
+      "invoice_number": "OC-0045",
+      "vendor_name_on_invoice": "Orchid Catering Co.",
+      "po_number": null,
+      "invoice_date": "2026-07-03",
+      "currency": "USD",
+      "total": 640.0,
+      "extraction_error": null,
+      "claimed_amendment_reference": null
+    },
+    "expected_checks": {
+      "extraction": "pass",
+      "required_fields": "pass",
+      "vendor": "fail",
+      "purchase_order": "fail",
+      "vendor_po_match": "not_evaluated",
+      "currency": "not_evaluated",
+      "amendment": "not_evaluated",
+      "amount": "not_evaluated",
+      "receipt": "not_evaluated",
+      "duplicate": "not_evaluated"
+    },
+    "expected_details": {},
+    "expected_status": "on_hold",
+    "expected_exception_codes": [
+      "VENDOR_UNKNOWN",
+      "PO_NOT_FOUND"
+    ],
+    "expected_department": "Procurement",
+    "expected_decision_maker_role": "Procurement Manager",
+    "expected_next_action": "Ask Procurement whether the vendor exists under another name or has not been onboarded. Keep the invoice on hold.",
+    "expected_email_template_id": "TPL-04",
+    "secondary_email_template_ids": [
+      "TPL-05"
+    ],
+    "reasoning": "'Orchid Catering Co.' matches no vendor record and the invoice has no PO reference. Receipt and duplicate checks are not_evaluated because there is no vendor or PO to check against.",
+    "policy_references": [
+      "EEP-03",
+      "VAP-03",
+      "EEP-04",
+      "POP-04",
+      "IMP-08"
+    ]
+  },
+  {
+    "test_id": "T05",
+    "scenario_name": "Missing purchase order",
+    "invoice_reference": null,
+    "input_invoice": {
+      "invoice_number": "CPD-4500",
+      "vendor_name_on_invoice": "Cedar Print & Design",
+      "po_number": null,
+      "invoice_date": "2026-09-01",
+      "currency": "USD",
+      "total": 300.0,
+      "extraction_error": null,
+      "claimed_amendment_reference": null
+    },
+    "expected_checks": {
+      "extraction": "pass",
+      "required_fields": "pass",
+      "vendor": "pass",
+      "purchase_order": "fail",
+      "vendor_po_match": "not_evaluated",
+      "currency": "not_evaluated",
+      "amendment": "not_evaluated",
+      "amount": "not_evaluated",
+      "receipt": "not_evaluated",
+      "duplicate": "pass"
+    },
+    "expected_details": {},
+    "expected_status": "on_hold",
+    "expected_exception_codes": [
+      "PO_NOT_FOUND"
+    ],
+    "expected_department": "Procurement",
+    "expected_decision_maker_role": "Procurement Manager",
+    "expected_next_action": "Ask Procurement whether a PO exists for this purchase and under which number. Keep the invoice on hold.",
+    "expected_email_template_id": "TPL-05",
+    "secondary_email_template_ids": [],
+    "reasoning": "Vendor V006 is approved but the invoice has no PO reference. Amount and receipt checks cannot be performed without a PO and are not_evaluated.",
+    "policy_references": [
+      "EEP-04",
+      "POP-04",
+      "IMP-08"
+    ]
+  },
+  {
+    "test_id": "T06",
+    "scenario_name": "Vendor and PO belong to different vendors",
+    "invoice_reference": "INV-H12",
+    "input_invoice": {
+      "invoice_number": "APX-2026-0150",
+      "vendor_name_on_invoice": "Apex Office Supplies",
+      "po_number": "PO-102",
+      "invoice_date": "2026-08-14",
+      "currency": "USD",
+      "total": 1000.0,
+      "extraction_error": null,
+      "claimed_amendment_reference": null
+    },
+    "expected_checks": {
+      "extraction": "pass",
+      "required_fields": "pass",
+      "vendor": "pass",
+      "purchase_order": "pass",
+      "vendor_po_match": "fail",
+      "currency": "not_evaluated",
+      "amendment": "not_evaluated",
+      "amount": "not_evaluated",
+      "receipt": "not_evaluated",
+      "duplicate": "pass"
+    },
+    "expected_details": {},
+    "expected_status": "on_hold",
+    "expected_exception_codes": [
+      "PO_VENDOR_MISMATCH"
+    ],
+    "expected_department": "Procurement",
+    "expected_decision_maker_role": "Procurement Manager",
+    "expected_next_action": "Ask Procurement to confirm the correct PO or whether the invoice was mis-referenced. Amount and receipt checks are 'not_evaluated' because this PO is not the applicable PO.",
+    "expected_email_template_id": "TPL-06",
+    "secondary_email_template_ids": [],
+    "reasoning": "The invoice vendor is V001 but PO-102 belongs to V002. Because PO-102 is not the applicable PO for this vendor, amount and receipt checks are not_evaluated rather than failed. This is a deliberate rule (EEP-05), not a hidden failure.",
+    "policy_references": [
+      "EEP-05",
+      "POP-06",
+      "IMP-08"
+    ]
+  },
+  {
+    "test_id": "T07",
+    "scenario_name": "Service confirmation missing",
+    "invoice_reference": "INV-H08",
+    "input_invoice": {
+      "invoice_number": "BTS-7790",
+      "vendor_name_on_invoice": "BrightTech Solutions",
+      "po_number": "PO-106",
+      "invoice_date": "2026-08-05",
+      "currency": "USD",
+      "total": 3200.0,
+      "extraction_error": null,
+      "claimed_amendment_reference": null
+    },
+    "expected_checks": {
+      "extraction": "pass",
+      "required_fields": "pass",
+      "vendor": "pass",
+      "purchase_order": "pass",
+      "vendor_po_match": "pass",
+      "currency": "pass",
+      "amendment": "not_applicable",
+      "amount": "pass",
+      "receipt": "fail",
+      "duplicate": "pass"
+    },
+    "expected_details": {
+      "invoice_total": 3200.0,
+      "po_total": 3200.0,
+      "difference": 0.0
+    },
+    "expected_status": "under_review",
+    "expected_exception_codes": [
+      "RECEIPT_MISSING"
+    ],
+    "expected_department": "Receiving and Operations",
+    "expected_decision_maker_role": "Receiving and Operations Supervisor",
+    "expected_next_action": "Ask Receiving and Operations whether delivery or service completion has been confirmed. A missing record is missing evidence, not proof of non-delivery.",
+    "expected_email_template_id": "TPL-07",
+    "secondary_email_template_ids": [],
+    "reasoning": "V002 approved, PO-106 matches vendor and total (3200.00), but no receipt or service-confirmation record exists. This is missing evidence, not proof the service was not provided.",
+    "policy_references": [
+      "EEP-07",
+      "IMP-05",
+      "IMP-08"
+    ]
+  },
+  {
+    "test_id": "T08",
+    "scenario_name": "Partial receipt",
+    "invoice_reference": "INV-H05",
+    "input_invoice": {
+      "invoice_number": "SLP-2290",
+      "vendor_name_on_invoice": "Summit Logistics Partners",
+      "po_number": "PO-104",
+      "invoice_date": "2026-07-05",
+      "currency": "USD",
+      "total": 1800.0,
+      "extraction_error": null,
+      "claimed_amendment_reference": null
+    },
+    "expected_checks": {
+      "extraction": "pass",
+      "required_fields": "pass",
+      "vendor": "pass",
+      "purchase_order": "pass",
+      "vendor_po_match": "pass",
+      "currency": "pass",
+      "amendment": "not_applicable",
+      "amount": "pass",
+      "receipt": "fail",
+      "duplicate": "pass"
+    },
+    "expected_details": {
+      "invoice_total": 1800.0,
+      "po_total": 1800.0,
+      "difference": 0.0
+    },
+    "expected_status": "under_review",
+    "expected_exception_codes": [
+      "RECEIPT_PARTIAL"
+    ],
+    "expected_department": "Receiving and Operations",
+    "expected_decision_maker_role": "Receiving and Operations Supervisor",
+    "expected_next_action": "Ask Receiving and Operations whether the remaining items or services are expected and when they will be confirmed.",
+    "expected_email_template_id": "TPL-13",
+    "secondary_email_template_ids": [],
+    "reasoning": "GR-003 confirms 1200.00 of the 1800.00 invoice total (confirmed_partial). Full three-way matching cannot be claimed. All other checks pass.",
+    "policy_references": [
+      "EEP-16",
+      "IMP-05",
+      "IMP-08"
+    ]
+  },
+  {
+    "test_id": "T09",
+    "scenario_name": "Confirmed duplicate invoice",
+    "invoice_reference": "INV-H07",
+    "input_invoice": {
+      "invoice_number": "APX-2026-0088",
+      "vendor_name_on_invoice": "Apex Office Supplies",
+      "po_number": "PO-107",
+      "invoice_date": "2026-07-24",
+      "currency": "USD",
+      "total": 450.0,
+      "extraction_error": null,
+      "claimed_amendment_reference": null
+    },
+    "expected_checks": {
+      "extraction": "pass",
+      "required_fields": "pass",
+      "vendor": "pass",
+      "purchase_order": "pass",
+      "vendor_po_match": "pass",
+      "currency": "pass",
+      "amendment": "not_applicable",
+      "amount": "pass",
+      "receipt": "pass",
+      "duplicate": "fail"
+    },
+    "expected_details": {
+      "invoice_total": 450.0,
+      "po_total": 450.0,
+      "difference": 0.0,
+      "duplicate_of": [
+        "INV-H06"
+      ]
+    },
+    "expected_status": "on_hold",
+    "expected_exception_codes": [
+      "DUPLICATE_CONFIRMED"
+    ],
+    "expected_department": "Accounts Payable",
+    "expected_decision_maker_role": "Accounts Payable Supervisor",
+    "expected_next_action": "Show the AP Supervisor the matching earlier record and ask for a decision on the new submission. A 'confirmed duplicate' is a rule-based match, not a fraud finding.",
+    "expected_email_template_id": "TPL-08",
+    "secondary_email_template_ids": [],
+    "reasoning": "INV-H06 (recorded earlier) has the same vendor V001, invoice number APX-2026-0088, PO-107 and total 450.00. All four attributes match, which the policy defines as a confirmed duplicate. The system status is on_hold; a human reviewer later recorded the rejection in the history. The system never outputs rejected_by_authorized_reviewer.",
+    "policy_references": [
+      "EEP-08",
+      "IMP-06",
+      "IMP-08"
+    ]
+  },
+  {
+    "test_id": "T10",
+    "scenario_name": "Possible duplicate with incomplete evidence",
+    "invoice_reference": null,
+    "input_invoice": {
+      "invoice_number": "APX-2026-0088",
+      "vendor_name_on_invoice": "Apex Office Supplies",
+      "po_number": null,
+      "invoice_date": "2026-08-20",
+      "currency": "USD",
+      "total": 450.0,
+      "extraction_error": null,
+      "claimed_amendment_reference": null
+    },
+    "expected_checks": {
+      "extraction": "pass",
+      "required_fields": "pass",
+      "vendor": "pass",
+      "purchase_order": "fail",
+      "vendor_po_match": "not_evaluated",
+      "currency": "not_evaluated",
+      "amendment": "not_evaluated",
+      "amount": "not_evaluated",
+      "receipt": "not_evaluated",
+      "duplicate": "warning"
+    },
+    "expected_details": {
+      "similar_to": [
+        "INV-H06",
+        "INV-H07"
+      ]
+    },
+    "expected_status": "on_hold",
+    "expected_exception_codes": [
+      "PO_NOT_FOUND",
+      "POSSIBLE_DUPLICATE"
+    ],
+    "expected_department": "Procurement",
+    "expected_decision_maker_role": "Procurement Manager",
+    "expected_next_action": "Ask Procurement whether a PO exists for this purchase and under which number. Keep the invoice on hold.",
+    "expected_email_template_id": "TPL-05",
+    "secondary_email_template_ids": [
+      "TPL-08"
+    ],
+    "reasoning": "Vendor and invoice number match INV-H06 and INV-H07, but the invoice has no PO reference, so the policy's four-attribute confirmed-duplicate test cannot be met. It is therefore only a possible duplicate. PO_NOT_FOUND has higher priority, so TPL-05 is the primary template and TPL-08 the secondary.",
+    "policy_references": [
+      "EEP-04",
+      "POP-04",
+      "EEP-08",
+      "IMP-06",
+      "IMP-08"
+    ]
+  },
+  {
+    "test_id": "T11",
+    "scenario_name": "Required invoice field missing",
+    "invoice_reference": "INV-H10",
+    "input_invoice": {
+      "invoice_number": null,
+      "vendor_name_on_invoice": "Summit Logistics Partners",
+      "po_number": "PO-108",
+      "invoice_date": "2026-08-03",
+      "currency": "USD",
+      "total": 600.0,
+      "extraction_error": null,
+      "claimed_amendment_reference": null
+    },
+    "expected_checks": {
+      "extraction": "pass",
+      "required_fields": "fail",
+      "vendor": "pass",
+      "purchase_order": "pass",
+      "vendor_po_match": "pass",
+      "currency": "pass",
+      "amendment": "not_applicable",
+      "amount": "pass",
+      "receipt": "pass",
+      "duplicate": "not_evaluated"
+    },
+    "expected_details": {
+      "missing_fields": [
+        "invoice_number"
+      ],
+      "invoice_total": 600.0,
+      "po_total": 600.0,
+      "difference": 0.0
+    },
+    "expected_status": "on_hold",
+    "expected_exception_codes": [
+      "REQUIRED_FIELD_MISSING"
+    ],
+    "expected_department": "Accounts Payable",
+    "expected_decision_maker_role": "Accounts Payable Supervisor",
+    "expected_next_action": "List the missing fields and ask the AP Supervisor whether to request a corrected or complete invoice from the vendor.",
+    "expected_email_template_id": "TPL-09",
+    "secondary_email_template_ids": [],
+    "reasoning": "Invoice number is missing. Vendor V004, PO-108 (600.00) and GR-006 all pass. The duplicate check is not_evaluated because it needs an invoice number.",
+    "policy_references": [
+      "EEP-09",
+      "IPP-05",
+      "IMP-07",
+      "IMP-08"
+    ]
+  },
+  {
+    "test_id": "T12",
+    "scenario_name": "LLM extraction failure",
+    "invoice_reference": null,
+    "input_invoice": {
+      "invoice_number": "BTS-7812",
+      "vendor_name_on_invoice": "BrightTech Solutions",
+      "po_number": "PO-102",
+      "invoice_date": "2026-09-01",
+      "currency": "USD",
+      "total": null,
+      "extraction_error": "total is not a valid number: '2,5OO.00'",
+      "claimed_amendment_reference": null
+    },
+    "expected_checks": {
+      "extraction": "fail",
+      "required_fields": "pass",
+      "vendor": "pass",
+      "purchase_order": "pass",
+      "vendor_po_match": "pass",
+      "currency": "pass",
+      "amendment": "not_applicable",
+      "amount": "not_evaluated",
+      "receipt": "pass",
+      "duplicate": "pass"
+    },
+    "expected_details": {},
+    "expected_status": "on_hold",
+    "expected_exception_codes": [
+      "EXTRACTION_FAILED"
+    ],
+    "expected_department": "Accounts Payable",
+    "expected_decision_maker_role": "Accounts Payable Supervisor",
+    "expected_next_action": "Re-check the extracted values against the source invoice by eye, then ask the AP Supervisor to confirm the corrected values. Do not run amount comparisons on values that failed extraction.",
+    "expected_email_template_id": "TPL-10",
+    "secondary_email_template_ids": [],
+    "reasoning": "The total could not be parsed (letter O instead of zero). The system does not guess; amount comparison is not_evaluated. Vendor, PO and receipt checks still run and pass.",
+    "policy_references": [
+      "EEP-10",
+      "IPP-04",
+      "IMP-07",
+      "IMP-08"
+    ]
+  },
+  {
+    "test_id": "T13",
+    "scenario_name": "Policy insufficient: currency differs from PO",
+    "invoice_reference": null,
+    "input_invoice": {
+      "invoice_number": "SLP-2310",
+      "vendor_name_on_invoice": "Summit Logistics Partners",
+      "po_number": "PO-108",
+      "invoice_date": "2026-09-01",
+      "currency": "EUR",
+      "total": 600.0,
+      "extraction_error": null,
+      "claimed_amendment_reference": null
+    },
+    "expected_checks": {
+      "extraction": "pass",
+      "required_fields": "pass",
+      "vendor": "pass",
+      "purchase_order": "pass",
+      "vendor_po_match": "pass",
+      "currency": "fail",
+      "amendment": "not_evaluated",
+      "amount": "not_evaluated",
+      "receipt": "pass",
+      "duplicate": "pass"
+    },
+    "expected_details": {},
+    "expected_status": "under_review",
+    "expected_exception_codes": [
+      "POLICY_UNDEFINED"
+    ],
+    "expected_department": "Finance Management",
+    "expected_decision_maker_role": "Finance Manager",
+    "expected_next_action": "Report 'Policy not defined' and ask Finance Management how to proceed. Do not decide using general knowledge.",
+    "expected_email_template_id": "TPL-14",
+    "secondary_email_template_ids": [],
+    "reasoning": "The demonstration policies define USD only and give no currency-conversion or EUR rule. The system must say 'Policy not defined' and escalate to Finance Management. Amount comparison is not_evaluated because the currencies differ.",
+    "policy_references": [
+      "EEP-12",
+      "EEP-01",
+      "IMP-08"
+    ]
+  },
+  {
+    "test_id": "T14",
+    "scenario_name": "Invoice matching a documented authorized amendment",
+    "invoice_reference": "INV-H09",
+    "input_invoice": {
+      "invoice_number": "CPD-4410",
+      "vendor_name_on_invoice": "Cedar Print & Design",
+      "po_number": "PO-105",
+      "invoice_date": "2026-07-12",
+      "currency": "USD",
+      "total": 1200.0,
+      "extraction_error": null,
+      "claimed_amendment_reference": null
+    },
+    "expected_checks": {
+      "extraction": "pass",
+      "required_fields": "pass",
+      "vendor": "pass",
+      "purchase_order": "pass",
+      "vendor_po_match": "pass",
+      "currency": "pass",
+      "amendment": "not_applicable",
+      "amount": "pass",
+      "receipt": "pass",
+      "duplicate": "pass"
+    },
+    "expected_details": {
+      "invoice_total": 1200.0,
+      "po_total": 1200.0,
+      "difference": 0.0
+    },
+    "expected_status": "cleared_for_next_review_step",
+    "expected_exception_codes": [],
+    "expected_department": "Accounts Payable",
+    "expected_decision_maker_role": "Accounts Payable Supervisor",
+    "expected_next_action": "Forward the verification report to the Accounts Payable Supervisor for the next authorized review step. State clearly that no payment approval exists.",
+    "expected_email_template_id": "TPL-01",
+    "secondary_email_template_ids": [],
+    "reasoning": "PO-105 total is 1200.00 after authorized amendment AMD-105-01 (original 1000.00). The invoice total equals the current authorized total and GR-004 is confirmed_full. All checks pass.",
+    "policy_references": [
+      "IMP-02",
+      "IPP-07"
+    ]
+  },
+  {
+    "test_id": "T15",
+    "scenario_name": "Invoice claims an amendment that cannot be found",
+    "invoice_reference": null,
+    "input_invoice": {
+      "invoice_number": "SLP-2301",
+      "vendor_name_on_invoice": "Summit Logistics Partners",
+      "po_number": "PO-108",
+      "invoice_date": "2026-09-01",
+      "currency": "USD",
+      "total": 750.0,
+      "extraction_error": null,
+      "claimed_amendment_reference": "AMD-108-01"
+    },
+    "expected_checks": {
+      "extraction": "pass",
+      "required_fields": "pass",
+      "vendor": "pass",
+      "purchase_order": "pass",
+      "vendor_po_match": "pass",
+      "currency": "pass",
+      "amendment": "fail",
+      "amount": "fail",
+      "receipt": "pass",
+      "duplicate": "pass"
+    },
+    "expected_details": {
+      "invoice_total": 750.0,
+      "po_total": 600.0,
+      "difference": 150.0
+    },
+    "expected_status": "on_hold",
+    "expected_exception_codes": [
+      "AMENDMENT_NOT_FOUND",
+      "AMOUNT_MISMATCH"
+    ],
+    "expected_department": "Procurement",
+    "expected_decision_maker_role": "Procurement Manager",
+    "expected_next_action": "Ask Procurement whether an authorized amendment exists and request its reference. Until it is located, the PO total in the record is the only authorized amount.",
+    "expected_email_template_id": "TPL-11",
+    "secondary_email_template_ids": [
+      "TPL-02"
+    ],
+    "reasoning": "PO-108 has no amendment recorded, so AMD-108-01 cannot be located. Until authorization is found, the recorded total 600.00 applies; the invoice (750.00) differs by 150.00. AMENDMENT_NOT_FOUND has higher priority and selects TPL-11.",
+    "policy_references": [
+      "EEP-11",
+      "POP-07",
+      "EEP-06",
+      "IMP-03",
+      "IMP-04",
+      "IMP-08"
+    ]
+  },
+  {
+    "test_id": "T16",
+    "scenario_name": "Inactive vendor without PO",
+    "invoice_reference": "INV-H11",
+    "input_invoice": {
+      "invoice_number": "HIT-0099",
+      "vendor_name_on_invoice": "Harbor IT Services",
+      "po_number": null,
+      "invoice_date": "2026-08-10",
+      "currency": "USD",
+      "total": 640.0,
+      "extraction_error": null,
+      "claimed_amendment_reference": null
+    },
+    "expected_checks": {
+      "extraction": "pass",
+      "required_fields": "pass",
+      "vendor": "fail",
+      "purchase_order": "fail",
+      "vendor_po_match": "not_evaluated",
+      "currency": "not_evaluated",
+      "amendment": "not_evaluated",
+      "amount": "not_evaluated",
+      "receipt": "not_evaluated",
+      "duplicate": "pass"
+    },
+    "expected_details": {},
+    "expected_status": "on_hold",
+    "expected_exception_codes": [
+      "VENDOR_INACTIVE",
+      "PO_NOT_FOUND"
+    ],
+    "expected_department": "Procurement",
+    "expected_decision_maker_role": "Procurement Manager",
+    "expected_next_action": "Ask Procurement whether the vendor may be reactivated or whether the invoice relates to an exception. Keep the invoice on hold.",
+    "expected_email_template_id": "TPL-03",
+    "secondary_email_template_ids": [
+      "TPL-05"
+    ],
+    "reasoning": "V005 is inactive; being formerly approved does not make it currently approved. No PO reference on the invoice. Template TPL-03 covers inactive vendors; TPL-05 is the secondary template.",
+    "policy_references": [
+      "EEP-14",
+      "VAP-03",
+      "EEP-04",
+      "POP-04",
+      "IMP-08"
+    ]
+  }
+]

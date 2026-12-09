@@ -1,0 +1,72 @@
+[
+  {
+    "receipt_id": "GR-001",
+    "po_number": "PO-101",
+    "receipt_type": "goods_receipt",
+    "receipt_date": "2026-06-20",
+    "status": "confirmed_full",
+    "confirmed_by_role": "Receiving and Operations Supervisor",
+    "confirmed_amount": 1000.0,
+    "notes": "All items received and checked."
+  },
+  {
+    "receipt_id": "GR-002",
+    "po_number": "PO-102",
+    "receipt_type": "goods_receipt",
+    "receipt_date": "2026-06-25",
+    "status": "confirmed_full",
+    "confirmed_by_role": "Receiving and Operations Supervisor",
+    "confirmed_amount": 2500.0,
+    "notes": "All switches received."
+  },
+  {
+    "receipt_id": "GR-003",
+    "po_number": "PO-104",
+    "receipt_type": "goods_receipt",
+    "receipt_date": "2026-07-02",
+    "status": "confirmed_partial",
+    "confirmed_by_role": "Receiving and Operations Supervisor",
+    "confirmed_amount": 1200.0,
+    "notes": "Two of three pallets received; third pallet outstanding."
+  },
+  {
+    "receipt_id": "GR-004",
+    "po_number": "PO-105",
+    "receipt_type": "goods_receipt",
+    "receipt_date": "2026-07-08",
+    "status": "confirmed_full",
+    "confirmed_by_role": "Receiving and Operations Supervisor",
+    "confirmed_amount": 1200.0,
+    "notes": "Amended quantity received."
+  },
+  {
+    "receipt_id": "GR-005",
+    "po_number": "PO-107",
+    "receipt_type": "goods_receipt",
+    "receipt_date": "2026-07-09",
+    "status": "confirmed_full",
+    "confirmed_by_role": "Receiving and Operations Supervisor",
+    "confirmed_amount": 450.0,
+    "notes": "Toner received."
+  },
+  {
+    "receipt_id": "GR-006",
+    "po_number": "PO-108",
+    "receipt_type": "service_confirmation",
+    "receipt_date": "2026-07-31",
+    "status": "confirmed_full",
+    "confirmed_by_role": "Department Manager",
+    "confirmed_amount": 600.0,
+    "notes": "Service completion confirmed by requesting department."
+  },
+  {
+    "receipt_id": "GR-007",
+    "po_number": "PO-103",
+    "receipt_type": "goods_receipt",
+    "receipt_date": null,
+    "status": "pending_confirmation",
+    "confirmed_by_role": null,
+    "confirmed_amount": null,
+    "notes": "Receiving asked to confirm; no confirmation recorded yet. This is missing evidence, not a confirmed failed delivery."
+  }
+]

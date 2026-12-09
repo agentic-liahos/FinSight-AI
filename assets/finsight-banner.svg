@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" height="300" role="img" aria-label="FinSight AI — Policy-Gated Agentic AP Auditor">
+  <defs>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.4" fill="#cac9e1" opacity="0.18"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="300" rx="18" fill="#15172b"/>
+  <rect width="1200" height="300" rx="18" fill="url(#dots)"/>
+
+  <!-- Tactile Neo-Brutalist Card + Hard Shadow -->
+  <rect x="34" y="34" width="1140" height="240" rx="18" fill="#0a0b18"/>
+  <rect x="28" y="28" width="1140" height="240" rx="18" fill="#213056" stroke="#0a0b18" stroke-width="2.5"/>
+
+  <!-- Document Check Emblem -->
+  <rect x="56" y="54" width="76" height="76" rx="16" fill="#1f2240" stroke="#0a0b18" stroke-width="2.5"/>
+  <rect x="80" y="72" width="28" height="40" rx="4" fill="#cfe6ff" stroke="#0a0b18" stroke-width="2"/>
+  <line x1="86" y1="83" x2="102" y2="83" stroke="#0a0b18" stroke-width="2" stroke-linecap="round"/>
+  <line x1="86" y1="91" x2="102" y2="91" stroke="#0a0b18" stroke-width="2" stroke-linecap="round"/>
+  <path d="M86 101 L91 106 L101 96" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Title + Live MVP Pill -->
+  <text x="152" y="92" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="40" font-weight="700" fill="#f3f1ff">FinSight AI</text>
+  <rect x="364" y="64" width="96" height="28" rx="14" fill="#4ade80" stroke="#0a0b18" stroke-width="1.8"/>
+  <text x="412" y="83" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#062b16" text-anchor="middle">live mvp</text>
+
+  <!-- Coral Arrow Badge (top right) -->
+  <rect x="1104" y="52" width="38" height="38" rx="10" fill="#0a0b18"/>
+  <rect x="1100" y="48" width="38" height="38" rx="10" fill="#ff7a59" stroke="#0a0b18" stroke-width="2"/>
+  <path d="M1112 74 L1126 60 M1114 60 H1126 V72" stroke="#15172b" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Subtitle -->
+  <text x="152" y="130" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="19" font-weight="500" fill="#cac9e1">
+    Policy-gated invoice &amp; PO auditor with ReAct tool-calling and EEP-17 escalation routing.
+  </text>
+
+  <!-- Tech Pills -->
+  <g transform="translate(56, 198)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">
+    <rect x="0" y="0" width="160" height="32" rx="8" fill="#24477a" stroke="#0a0b18" stroke-width="1.8"/>
+    <text x="80" y="21" text-anchor="middle" fill="#f3f1ff">16/16 Policy Evals</text>
+
+    <rect x="174" y="0" width="150" height="32" rx="8" fill="#7a4b1c" stroke="#0a0b18" stroke-width="1.8"/>
+    <text x="249" y="21" text-anchor="middle" fill="#f3f1ff">Gemini Tool-Use</text>
+
+    <rect x="338" y="0" width="155" height="32" rx="8" fill="#4a3a80" stroke="#0a0b18" stroke-width="1.8"/>
+    <text x="415" y="21" text-anchor="middle" fill="#f3f1ff">10-Gate Engine</text>
+
+    <rect x="507" y="0" width="215" height="32" rx="8" fill="#163d34" stroke="#0a0b18" stroke-width="1.8"/>
+    <text x="614" y="21" text-anchor="middle" fill="#4ade80">Non-Authorizing (IPP-07)</text>
+  </g>
+</svg>
